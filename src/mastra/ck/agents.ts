@@ -9,8 +9,7 @@ import {
   deepResearchTool,
 } from "./tools";
 
-const MASTRA_GATEWAY_MODEL = "mastra/openai/gpt-5-mini";
-const OPENAI_MODEL = "openai/gpt-5-mini";
+const MASTRA_GATEWAY_MODEL = "mastra/openai/gpt-6.1-terra";
 
 /** Agentic chat — a plain weather assistant. Also demonstrates agent-context
  *  (the page sends the user's name via useAgentContext) and conversation memory. */
@@ -22,7 +21,7 @@ export const ckAgenticChatAgent = new Agent({
 - Use the get_weather tool to answer weather questions.
 - If the user tells you their name, greet them by it.
 - Keep responses concise but informative.`,
-  model: OPENAI_MODEL,
+  model: MASTRA_GATEWAY_MODEL,
   defaultOptions: {
     providerOptions: {
       openai: { reasoningEffort: "low" },
@@ -52,15 +51,15 @@ After a tool runs, do NOT repeat its data in text — the UI renders it. Just ad
   },
 });
 
-/** Reasoning — an OpenAI reasoning model (o4-mini). `reasoningSummary: "detailed"`
- *  makes OpenAI return a human-readable summary of the model's thinking, which
- *  the bridge streams as reasoning events and CopilotChat renders inline (without
- *  it you only get a "Thought for Ns" placeholder with no content). */
+/** Reasoning — demonstrates detailed reasoning summaries through the gateway.
+ *  `reasoningSummary: "detailed"` makes OpenAI return a human-readable summary
+ *  of the model's thinking, which the bridge streams as reasoning events and
+ *  CopilotChat renders inline. */
 export const ckReasoningAgent = new Agent({
   id: "ck_reasoning",
   name: "ck_reasoning",
   instructions: `You are a careful problem solver. Work through the problem, then give a clear final answer.`,
-  model: "mastra/openai/o4-mini",
+  model: MASTRA_GATEWAY_MODEL,
   defaultOptions: {
     providerOptions: {
       openai: { reasoningSummary: "detailed", reasoningEffort: "medium" },

@@ -5,6 +5,13 @@ import {
   BuiltInAgent,
 } from "@copilotkit/runtime/v2";
 import { MCPAppsMiddleware } from "@ag-ui/mcp-apps-middleware";
+import { createOpenAI } from "@ai-sdk/openai";
+
+const mastraGateway = createOpenAI({
+  apiKey: process.env.MASTRA_GATEWAY_API_KEY,
+  baseURL:
+    process.env.MASTRA_GATEWAY_URL ?? "https://gateway-api.mastra.ai/v1",
+});
 
 /**
  * A CopilotKit route that surfaces "MCP Apps" — MCP-server tools that carry an
@@ -20,7 +27,7 @@ import { MCPAppsMiddleware } from "@ag-ui/mcp-apps-middleware";
  */
 export function registerCopilotKitMcp({ path }: { path: string }) {
   const agent = new BuiltInAgent({
-    model: "mastra/openai/gpt-5-mini",
+    model: mastraGateway("openai/gpt-6.1-terra"),
     prompt: `You are a helpful assistant connected to Excalidraw's MCP server, which can create and render diagrams as an interactive app inside the chat.
 
 When the user asks you to draw, diagram, sketch, or visualize something, use the Excalidraw MCP tools to create it and render the interactive canvas. Keep any text response short — the diagram renders itself.`,
