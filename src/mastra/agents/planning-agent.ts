@@ -26,5 +26,5 @@ export const planningAgent = new Agent({
       - Keep steps concise but descriptive
       - Make sure steps are in logical order
 `,
-  model: "mastra/openai/gpt-5-mini",
+  model: "mastra/openai/gpt-6.1-terra",
 });

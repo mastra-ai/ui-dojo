@@ -49,8 +49,8 @@ import { getVisibleReasoningText } from "@/lib/reasoning";
 
 const models = [
   {
-    name: "gpt-5-mini",
-    value: "openai/gpt-5-mini",
+    name: "gpt-6.1-terra",
+    value: "mastra/openai/gpt-6.1-terra",
   },
 ];
 
