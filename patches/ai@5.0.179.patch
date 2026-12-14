@@ -1,0 +1,26 @@
+diff --git a/dist/index.js b/dist/index.js
+index b8865e660b7346efc4dd59e374d8811df9924baf..b00b60a9412ef7f8ea00ade88bc9de639b469ce0 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -3014,7 +3014,7 @@ var uiMessageChunkSchema = (0, import_provider_utils12.lazyValidator)(
+         toolCallId: import_v47.z.string(),
+         inputTextDelta: import_v47.z.string()
+       }),
+-      import_v47.z.strictObject({
++      import_v47.z.object({
+         type: import_v47.z.literal("tool-input-available"),
+         toolCallId: import_v47.z.string(),
+         toolName: import_v47.z.string(),
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 9d71d9b9f785b29c9c9ca443a8b21b1ee47d6cec..045986d767cc445dda8a5a27d5ad4c90d0b5c2f1 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -2944,7 +2944,7 @@ var uiMessageChunkSchema = lazyValidator(
+         toolCallId: z7.string(),
+         inputTextDelta: z7.string()
+       }),
+-      z7.strictObject({
++      z7.object({
+         type: z7.literal("tool-input-available"),
+         toolCallId: z7.string(),
+         toolName: z7.string(),
