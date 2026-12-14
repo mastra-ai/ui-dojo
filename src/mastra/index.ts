@@ -134,11 +134,13 @@ export const mastra = new Mastra({
       chatRoute({
         path: "/chat/:agentId",
         sendReasoning: true,
+        version: "v6",
       }),
       // See https://mastra.ai/docs/frameworks/agentic-uis/ai-sdk#workflowroute
       workflowRoute({
         path: "/workflow/:workflowId",
         sendReasoning: true,
+        version: "v6",
       }),
       // Workflow route with agent text streaming enabled
       workflowRoute({
@@ -147,15 +149,18 @@ export const mastra = new Mastra({
         // This provides a seamless streaming experience even when agents are running inside workflow steps
         includeTextStreamParts: true,
         sendReasoning: true,
+        version: "v6",
       }),
       // See https://mastra.ai/docs/frameworks/agentic-uis/ai-sdk#networkroute
       networkRoute({
         path: "/network",
         agent: "routingAgent",
+        version: "v6",
       }),
       networkRoute({
         path: "/network-custom-events",
         agent: "reportAgentNetwork",
+        version: "v6",
       }),
       registerCopilotKit({
         path: "/copilotkit",

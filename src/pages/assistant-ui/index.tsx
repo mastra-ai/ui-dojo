@@ -1,10 +1,6 @@
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
-import {
-  toAssistantUIMessage,
-  useChat,
-  type MastraUIMessage,
-} from "@mastra/react";
-import { toAISdkV5Messages } from "@mastra/ai-sdk/ui";
+import { useChat } from "@mastra/react/chat";
+import type { MastraDBMessage } from "@mastra/core/agent/message-list";
 import { useEffect, useRef } from "react";
 import { Thread } from "@/components/assistant-ui/thread";
 import { useAgent } from "@/hooks/use-agent";
@@ -22,6 +18,7 @@ import type { StorageThreadType } from "@mastra/core/memory";
 import { ThreadListSkeleton } from "@/components/assistant-ui/thread-list";
 import { useDeleteThread } from "@/hooks/use-delete-thread";
 import { newThreadLink } from "@/lib/utils";
+import { toAssistantUIMessage } from "@/lib/to-assistant-ui-message";
 
 const suggestions = [
   {
@@ -110,7 +107,11 @@ const AssistantUIDemo = () => {
   return (
     <div className="grid grid-cols-[130px_1fr] md:grid-cols-[180px_1fr] lg:grid-cols-[250px_1fr] gap-x-2 size-full">
       <Sidebar
-        threads={threads || []}
+        threads={(threads || []).map((thread) => ({
+          ...thread,
+          createdAt: new Date(thread.createdAt),
+          updatedAt: new Date(thread.updatedAt),
+        }))}
         resourceId={agentId!}
         isLoading={isThreadsLoading}
         threadId={threadId!}
@@ -135,7 +136,7 @@ interface ChatProps {
   agentId: string;
   agentName?: string;
   threadId?: string;
-  initialMessages?: MastraUIMessage[];
+  initialMessages?: MastraDBMessage[];
   memory?: boolean;
   refreshThreadList?: () => void;
 }
@@ -161,11 +162,7 @@ const Chat = ({
   return (
     <CustomRuntimeProvider
       key={threadId}
-      initialMessages={
-        data?.messages
-          ? (toAISdkV5Messages(data.messages) as MastraUIMessage[])
-          : []
-      }
+      initialMessages={data?.messages ?? []}
       agentId={agentId}
       threadId={threadId}
       refreshThreadList={refreshThreadList}
@@ -231,9 +228,14 @@ const CustomRuntimeProvider = ({
       setMessages((currentConversation) => [
         ...currentConversation,
         {
+          id: crypto.randomUUID(),
           role: "assistant",
-          parts: [{ type: "text", text: `${error}` }],
-        } as MastraUIMessage,
+          createdAt: new Date(),
+          content: {
+            format: 2,
+            parts: [{ type: "text", text: `${error}` }],
+          },
+        },
       ]);
     } finally {
       abortControllerRef.current = null;
