@@ -19,7 +19,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm dlx mastra@latest deploy --env production --yes --skip-preflight
+      - run: pnpm mastra deploy --env production --yes --skip-preflight
         env:
           MASTRA_API_TOKEN: ${{ secrets.MASTRA_API_TOKEN }}
           MASTRA_ORG_ID: ${{ secrets.MASTRA_ORG_ID }}
