@@ -1,7 +1,5 @@
 overrides:
-  '@assistant-ui/tap': 0.3.2
-  '@mastra/deployer': 1.58.0
-  '@mastra/server': 1.58.0
+  "@assistant-ui/tap": "0.3.2"
 
 patchedDependencies:
   ai@5.0.179: patches/ai@5.0.179.patch

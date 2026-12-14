@@ -55,6 +55,7 @@ const STATUS_MAP: Record<StepStatus, ToolUIPart["state"]> = {
   suspended: "input-available",
   waiting: "input-available",
   skipped: "output-available",
+  canceled: "output-error",
 };
 
 // Convert routing-agent to Routing Agent

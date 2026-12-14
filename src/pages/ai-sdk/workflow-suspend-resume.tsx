@@ -36,6 +36,7 @@ const STATUS_MAP: Record<
   success: "output-available",
   failed: "output-error",
   skipped: "output-available",
+  canceled: "output-error",
 };
 
 const DisplayStep = ({
